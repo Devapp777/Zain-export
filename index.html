@@ -1008,7 +1008,30 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
       }
     </style>
   <style>/* full-bleed: undo the Hark page frame */ .page{max-width:none;padding:0;gap:0;display:block}</style>
-  </head>
+  <style id="x-light">
+/* ---- clean white theme ---- */
+html[data-theme="light"] { --x-ink:#ffffff; --x-ink2:#f7f5f2; --x-bone:#15120f; --x-bone2:rgba(21,18,15,.66); --x-brass:#8b6a33; --x-cog:#8a4f26; --x-line:rgba(21,18,15,.12); color-scheme: light; }
+html[data-theme="light"] .x-grain { opacity:.025; }
+html[data-theme="light"] .x-btn--fill, html[data-theme="light"] .x-card__type { color:#fff; }
+html[data-theme="light"] .x-btn--fill:hover { color:#fff; background:#15120f; border-color:#15120f; }
+html[data-theme="light"] .x-nav.is-solid { background:rgba(255,255,255,.86); }
+html[data-theme="light"] .x-marquee__track p, html[data-theme="light"] .x-foot__mark em { color:#efe7da; }
+html[data-theme="light"] .x-card, html[data-theme="light"] .x-stage { border-color:rgba(21,18,15,.10); }
+html[data-theme="light"] .x-card { box-shadow:0 1px 2px rgba(21,18,15,.04), 0 12px 32px -18px rgba(21,18,15,.18); }
+html[data-theme="light"] .x-card__body li { border-top-color:rgba(21,18,15,.08); }
+html[data-theme="light"] .x-oem { background:radial-gradient(ellipse at 50% 120%, rgba(154,91,46,.10), transparent 60%); }
+html[data-theme="light"] .x-proc__ghost line { stroke:rgba(21,18,15,.10); }
+/* hero photo stays dark, and so does the nav while it sits over the hero */
+html[data-theme="light"] .x-hero, html[data-theme="light"] .x-nav:not(.is-solid) { --x-ink:#0e0c0a; --x-ink2:#16130f; --x-bone:#efe8dd; --x-bone2:rgba(239,232,221,.72); --x-brass:#b89a5e; --x-line:rgba(184,154,94,.35); }
+/* theme toggle */
+.x-theme { width:44px; height:44px; border-radius:50%; border:1px solid var(--x-line); background:transparent; color:var(--x-bone); display:inline-grid; place-items:center; cursor:pointer; transition:background .3s, color .3s, border-color .3s; }
+.x-theme:hover { border-color:var(--x-brass); }
+.x-theme svg { width:18px; height:18px; }
+.x-theme .i-sun { display:none; } html[data-theme="light"] .x-theme .i-sun { display:block; } html[data-theme="light"] .x-theme .i-moon { display:none; }
+.x-nav__end { display:flex; align-items:center; gap:10px; }
+</style>
+<script>(function(){try{var t=localStorage.getItem("zain-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+</head>
   <body>
     <div class="x-loader" aria-hidden="true">
       <div class="x-loader__word"><span>Z</span><span>A</span><span>I</span><span>N</span></div>
@@ -1028,7 +1051,10 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
           <li><a href="#oem">Private label</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
-        <a class="x-btn x-mag" href="#contact"><span>Enquire</span></a>
+        <div class="x-nav__end">
+          <button class="x-theme" type="button" aria-label="Switch light or dark theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+          <a class="x-btn x-mag" href="#contact"><span>Enquire</span></a>
+        </div>
       </nav>
 
       <main>
@@ -1703,4 +1729,5 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
     </script>
   
 
+<script>document.querySelector(".x-theme").addEventListener("click",function(){var h=document.documentElement,t=h.getAttribute("data-theme")==="light"?"dark":"light";h.setAttribute("data-theme",t);try{localStorage.setItem("zain-theme",t)}catch(e){}});</script>
 </body></html>
